@@ -10,6 +10,8 @@ export interface IRole {
   displayName?: string | undefined;
   level?: number | undefined;
   permissions?: any | undefined;
+  /** A role that comes only with an AI employee's type; never given to a person. */
+  aiEmployeeOnly?: boolean | undefined;
 }
 
 @EntityMeta({
@@ -55,6 +57,7 @@ export class Role extends BaseModel implements IRole {
   displayName: string;
   level: number;
   permissions: any;
+  aiEmployeeOnly: boolean;
 
   constructor(data?: IRole) {
     super(data);
