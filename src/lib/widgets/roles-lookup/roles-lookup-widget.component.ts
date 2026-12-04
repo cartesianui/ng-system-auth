@@ -55,7 +55,9 @@ export class RolesLookupWidgetComponent implements OnInit, OnDestroy, ControlVal
 
     this.subs.add(
       this.sb.role.entities$.subscribe((roles) => {
-        this.items.set(roles ?? []);
+        // AI-employee roles come with an AI employee's type and are never a person's;
+        // the server refuses them too (owner, 2026-12-04).
+        this.items.set((roles ?? []).filter((role) => !role.aiEmployeeOnly));
       })
     );
   }
