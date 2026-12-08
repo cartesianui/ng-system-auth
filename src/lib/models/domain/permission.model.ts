@@ -9,7 +9,23 @@ export interface IPermission {
 
 @EntityMeta({
   list: [
-    { key: 'name', label: 'Name', opt: { link: true } },
+    {
+      key: 'name',
+      label: 'Name',
+      opt: {
+        link: true,
+        formatter: {
+          type: 'multiline',
+          separator: 'br',
+          items: [
+            [
+              { key: 'name', displayAs: 'text' },
+              { key: 'id', type: 'copy', showValue: false },
+            ],
+          ],
+        },
+      },
+    },
     { key: 'displayName', label: 'Display Name', opt: {} },
     { key: 'description', label: 'Description', opt: {} },
   ],
