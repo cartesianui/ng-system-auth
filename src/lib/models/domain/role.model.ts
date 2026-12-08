@@ -16,7 +16,7 @@ export interface IRole {
 
 @EntityMeta({
   list: [
-    // One cell, two lines: display name on top, the name (slug) under it, small and muted.
+    // One cell, two lines: display name with a Copy ID button on top, the name (slug) under it, small and muted.
     // The key stays `name`, so the column still sorts by name and opens the edit form.
     {
       key: 'name',
@@ -29,7 +29,10 @@ export interface IRole {
           type: 'multiline',
           separator: 'br',
           items: [
-            { key: 'displayName', displayAs: 'text' },
+            [
+              { key: 'displayName', displayAs: 'text' },
+              { key: 'id', type: 'copy', showValue: false },
+            ],
             { key: 'name', displayAs: 'muted' }
           ]
         }

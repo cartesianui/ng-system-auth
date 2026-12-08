@@ -1,6 +1,11 @@
 <div class="main-content row">
   <div class="col-xs-12">
     <div class="card">
+      <div class="card-header d-flex align-items-center flex-wrap gap-2">
+        <!-- No human code on this record: the title, plus Copy ID in developer mode. -->
+        <strong>Details</strong>
+        <doc-number idOnly [id]="permission()?.id"></doc-number>
+      </div>
       <div class="card-body">
         <div class="form-group">
           <label>Name</label>
